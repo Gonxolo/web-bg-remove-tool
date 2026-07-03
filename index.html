@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Remove image backgrounds in your browser. 100% free, no upload, no server." />
+    <meta name="theme-color" content="#0f0f11" />
+    <link rel="apple-touch-icon" href="/icons.svg" />
+    <title>BG Remove Tool</title>
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>BG Remove Tool</h1>
+        <p class="tagline">Remove image backgrounds — 100% in your browser</p>
+      </header>
+
+      <main>
+        <div id="drop-zone" class="drop-zone">
+          <div id="drop-content">
+            <svg class="upload-icon" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 16V4m0 0L8 8m4-4l4 4" />
+              <path d="M20 16v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2" />
+            </svg>
+            <p class="drop-text">Drop an image here</p>
+            <p class="drop-sub">or click to browse</p>
+            <input id="file-input" type="file" accept="image/*" hidden />
+          </div>
+          <div id="loading-overlay" class="loading-overlay hidden">
+            <div class="spinner"></div>
+            <p id="status-text">Initializing...</p>
+          </div>
+        </div>
+
+        <div id="preview-section" class="result-section hidden">
+          <div class="comparison">
+            <div class="comparison-item">
+              <h3>Uploaded Image</h3>
+              <div class="image-wrapper">
+                <img id="upload-preview" alt="Uploaded Preview" />
+              </div>
+            </div>
+          </div>
+          <div class="controls">
+            <div class="control-group">
+              <button id="process-btn" class="btn btn-primary">Remove Background</button>
+              <button id="cancel-preview-btn" class="btn btn-secondary">Choose Another</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="result-section" class="result-section hidden">
+          <div class="comparison">
+            <div class="comparison-item">
+              <h3>Original</h3>
+              <div class="image-wrapper">
+                <img id="original-preview" alt="Original" />
+              </div>
+            </div>
+            <div class="comparison-item">
+              <h3>Result</h3>
+              <div class="image-wrapper">
+                <canvas id="result-canvas"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls">
+            <div class="control-group">
+              <label for="bg-picker">Background</label>
+              <select id="bg-picker">
+                <option value="transparent">Transparent</option>
+                <option value="#ffffff">White</option>
+                <option value="#000000">Black</option>
+                <option value="#ff0000">Red</option>
+                <option value="#00ff00">Green</option>
+                <option value="#0000ff">Blue</option>
+                <option value="custom">Custom</option>
+              </select>
+              <input id="bg-custom" type="color" value="#ffffff" class="hidden" />
+            </div>
+            <div class="control-group">
+              <button id="download-btn" class="btn btn-primary">Download PNG</button>
+              <button id="new-image-btn" class="btn btn-secondary">New Image</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer>
+        <p>
+          Open source —
+          <a href="https://github.com/Gonxolo/web-bg-remove-tool" target="_blank" rel="noopener">GitHub</a>
+        </p>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
