@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
-  base: '/',
+  base: '/web-bg-remove-tool/',
   plugins: [
     VitePWA({
       registerType: 'autoUpdate',
